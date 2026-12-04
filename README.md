@@ -8,7 +8,8 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/). Each top-level dire
 | `gh` | GitHub CLI config |
 | `git` | `.gitconfig` and `.gitconfig-work` |
 | `nvim` | Neovim config |
-| `opencode` | opencode config, global `AGENTS.md`, quota settings |
+| `opencode` | opencode config, global `AGENTS.md`, agents, quota settings |
+| `ssh` | SSH host config (personal and work GitHub keys) |
 | `zsh` | `.zshrc` |
 
 ## Setup
@@ -17,5 +18,5 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/). Each top-level dire
 brew install stow
 git clone git@github.com:clakr/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-stow ghostty gh git nvim opencode zsh
+stow ghostty gh git nvim opencode ssh zsh
 ```
