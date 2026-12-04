@@ -1,0 +1,11 @@
+[user]
+	name = clakr
+	email = clarktolosa@gmail.com
+
+[includeIf "hasconfig:remote.*.url:git@github.com-work:*/**"]
+	path = ~/.gitconfig-work
+[includeIf "hasconfig:remote.*.url:git@github.com:cktolosa/**"]
+	path = ~/.gitconfig-work
+
+[url "git@github.com-work:cktolosa/"]
+	insteadOf = git@github.com:cktolosa/
