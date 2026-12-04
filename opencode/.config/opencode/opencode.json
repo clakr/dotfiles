@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "lsp": true,
+  "mcp": {
+    "servers": {
+      "browse": {
+        "type": "local",
+        "command": [
+          "/Users/clarktolosa/.local/bin/browse",
+          "mcp"
+        ],
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        },
+        "cwd": "/Users/clarktolosa",
+        "pool": true
+      },
+      "todoist": {
+        "type": "remote",
+        "url": "https://ai.todoist.net/mcp"
+      }
+    }
+  },
+  "plugins": [
+    "opencode-mobile-notifications",
+    "@slkiser/opencode-quota"
+  ]
+}

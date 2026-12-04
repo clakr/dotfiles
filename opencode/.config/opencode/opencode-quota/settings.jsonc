@@ -1,0 +1,9 @@
+{
+  "version": 6,
+  // Hide the Desktop titlebar pill (upper right).
+  "collapsed": { "show": false },
+  // Hide the bottom strip and the pill above the message box.
+  "statusLine": { "show": false },
+  // Hide the Quota side tab; toasts and the Quota window remain.
+  "sidebar": { "show": true },
+}
