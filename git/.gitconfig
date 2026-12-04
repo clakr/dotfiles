@@ -6,6 +6,10 @@
 	path = ~/.gitconfig-work
 [includeIf "hasconfig:remote.*.url:git@github.com:cktolosa/**"]
 	path = ~/.gitconfig-work
+[includeIf "hasconfig:remote.*.url:git@github.com:adish-co/**"]
+	path = ~/.gitconfig-work
 
 [url "git@github.com-work:cktolosa/"]
 	insteadOf = git@github.com:cktolosa/
+[url "git@github.com-work:adish-co/"]
+	insteadOf = git@github.com:adish-co/
