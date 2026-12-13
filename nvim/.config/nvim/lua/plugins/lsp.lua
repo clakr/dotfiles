@@ -1,5 +1,7 @@
+local lockfiles = { "pnpm-lock.yaml", "package-lock.json", "yarn.lock", "bun.lock", "bun.lockb" }
+local formatters = { oxfmt = true, lua_ls = true }
+
 local function uses_native_typescript(bufnr)
-  local lockfiles = { "pnpm-lock.yaml", "package-lock.json", "yarn.lock", "bun.lock", "bun.lockb" }
   local root = vim.fs.root(bufnr, { lockfiles, { ".git" } })
   local ok, pkg = pcall(vim.fn.readfile, (root or "") .. "/node_modules/typescript/package.json")
   if not root or not ok then
@@ -36,8 +38,46 @@ return {
     only_when(false)("vtsls")
     vim.lsp.enable("tsc")
 
+    local oxfmt_root = assert(assert(vim.lsp.config.oxfmt).root_dir)
+    vim.lsp.config("oxfmt", {
+      root_dir = function(bufnr, on_dir)
+        local found
+        oxfmt_root(bufnr, function(dir)
+          found = dir
+        end)
+        on_dir(found or vim.fs.root(bufnr, { lockfiles, { ".git" } }) or vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr)))
+      end,
+    })
+
+    vim.lsp.config("lua_ls", {
+      settings = {
+        Lua = {
+          format = {
+            defaultConfig = {
+              align_array_table = "false",
+              align_continuous_assign_statement = "false",
+              align_continuous_rect_table_field = "false",
+            },
+          },
+        },
+      },
+    })
+
     require("mason-lspconfig").setup({
-      ensure_installed = { "vtsls", "astro", "tailwindcss", "cssls", "jsonls", "yamlls", "marksman", "html", "lua_ls" },
+      ensure_installed = {
+        "vtsls", "astro", "tailwindcss", "cssls", "jsonls", "yamlls", "marksman", "html", "lua_ls", "oxfmt",
+      },
+    })
+
+    vim.api.nvim_create_autocmd("BufWritePre", {
+      callback = function(args)
+        for _, client in ipairs(vim.lsp.get_clients({ bufnr = args.buf, method = "textDocument/formatting" })) do
+          if formatters[client.name] then
+            vim.lsp.buf.format({ bufnr = args.buf, id = client.id })
+            return
+          end
+        end
+      end,
     })
 
     vim.api.nvim_create_autocmd("LspAttach", {
