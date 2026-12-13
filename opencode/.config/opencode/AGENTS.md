@@ -7,6 +7,12 @@
 - Don't invent content such as dates, numbers, names, or requirements. If it's missing, ask.
 - If you make a judgment call, say so clearly so I can confirm or correct it.
 
+## Browse profile
+
+- Use the `personal` browse profile: pass `browser: "personal"` whenever you open a tab with browse. The extension's default is `mini-nova`, so leaving it out picks the wrong one.
+- Only use another profile when the project's `AGENTS.md` declares one (mininova-storefront uses `mini-nova`).
+- Pass this on to every subagent that might use browse.
+
 ## Commits
 
 - Whenever you write a commit message, load the `caveman-commit` skill first and follow it.
