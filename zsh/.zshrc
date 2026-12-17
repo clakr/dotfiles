@@ -9,3 +9,6 @@ export NVM_DIR="$HOME/.nvm"
 alias lg="lazygit"
 alias p="pnpm"
 alias v="nvim"
+
+# browse
+export PATH="$HOME/.local/bin:$PATH"
